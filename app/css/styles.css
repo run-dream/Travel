@@ -2382,11 +2382,11 @@ button,
 .tool-btn .label-short { display: none; }
 
 @media (max-width: 760px) {
-  .main-tabs { box-shadow: 5px 5px 0 #000000; }
+  .main-tabs { box-shadow: 3px 3px 0 #000000; }
   .card,
   .destination-card,
   .todo-group,
-  .photo-wall-board { box-shadow: 5px 5px 0 #000000; }
+  .photo-wall-board { box-shadow: 4px 4px 0 #000000; }
 
   .hero {
     min-height: 0;
@@ -2410,6 +2410,7 @@ button,
 
   .trip-toolbar {
     margin-top: -22px;
+    margin-bottom: 6px;
     padding: 0 14px;
     justify-content: center;
     gap: 8px;
@@ -2418,6 +2419,7 @@ button,
     padding: 9px 12px;
     font-size: .82rem;
     min-height: 40px;
+    box-shadow: 3px 3px 0 #000000;
   }
   .tool-btn .label-full { display: none; }
   .tool-btn .label-short { display: inline; }
@@ -2427,6 +2429,7 @@ button,
     margin-top: 12px;
     padding: 6px max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
     gap: 6px;
+    box-shadow: 3px 3px 0 #000000;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
     mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent);
@@ -2447,19 +2450,86 @@ button,
   .wrap.main-panel { margin-top: 16px; }
 
   .card,
-  .destination-card {
+  .destination-card,
+  .todo-group,
+  .photo-wall-board {
     padding: 16px;
-    border-radius: 14px;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 #000000;
   }
-  .section { margin-top: 26px; }
-  .section-title { font-size: 1.12rem; gap: 10px; margin-bottom: 12px; }
+  .destination-card:hover,
+  .card:hover,
+  .todo-group:hover {
+    box-shadow: 4px 4px 0 #000000;
+    transform: none;
+  }
+  /* 嵌套卡片用白底（覆盖 section 色块主题，避免同色叠层发灰） */
+  .section:nth-of-type(3n + 1) .subsection > .card,
+  .section:nth-of-type(3n + 2) .subsection > .card,
+  .section:nth-of-type(3n) .subsection > .card,
+  .destination-card .card {
+    background: #ffffff;
+    border: 1px solid #000000;
+    box-shadow: none;
+  }
 
+  .section { margin-top: 26px; }
+  .section-title {
+    font-size: 1.15rem;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #000000;
+    font-weight: 800;
+  }
+  .section-title .num {
+    box-shadow: 2px 2px 0 var(--figma-lilac);
+  }
+  .subsection-title {
+    color: #000000;
+    font-size: .95rem;
+  }
+
+  .flight {
+    gap: 12px;
+    align-items: stretch;
+  }
   .flight .route,
   .hotel-card .info { min-width: 0; width: 100%; }
-  .flight .price { min-width: 0; width: 100%; }
-  .flight .city .time { font-size: 1.28rem; }
-  .flight .price .amt { font-size: 1.35rem; }
+  .flight .price {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-align: left;
+    padding-top: 4px;
+    border-top: 1px dashed rgba(0,0,0,.18);
+  }
+  .flight .ends { gap: 8px; }
+  .flight .path { min-width: 64px; }
+  .flight .city .time,
+  .card.flight .city .time {
+    font-size: 1.32rem;
+    color: #000000;
+    font-weight: 800;
+  }
+  .flight .city .name,
+  .flight .path small,
+  .flight .price .tag,
+  .hotel-card h3 {
+    color: #111111;
+    font-weight: 650;
+  }
+  .flight .price .amt,
+  .card.flight .price .amt,
+  .price-line .big {
+    font-size: 1.28rem;
+    color: #000000;
+    font-weight: 800;
+  }
   .arrival-copy { padding-right: 0; }
+  .tl-item h5 { color: #000000; }
+  .tl-item p { color: #333333; }
 
   .card:has(.cost-table) {
     overflow-x: auto;
@@ -2497,9 +2567,11 @@ button,
   .home-wrap {
     padding: max(28px, env(safe-area-inset-top)) 16px calc(64px + env(safe-area-inset-bottom));
   }
-  .home-hero h1 { font-size: clamp(1.55rem, 7vw, 1.85rem); }
-  .home-hero p { font-size: .94rem; }
-  .gen-card { padding: 16px; }
+  .home-hero { margin-bottom: 18px; }
+  .home-hero .logo { font-size: 2rem; }
+  .home-hero h1 { font-size: clamp(1.55rem, 7vw, 1.85rem); margin-top: 2px; }
+  .home-hero p { font-size: .94rem; margin-top: 6px; }
+  .gen-card { padding: 16px; box-shadow: 4px 4px 0 #000000; }
   .gen-card textarea {
     min-height: 200px;
     font-size: 16px; /* 避免 iOS 聚焦缩放 */
